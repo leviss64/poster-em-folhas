@@ -29,7 +29,7 @@ Alternativas: Cloudflare Pages ou arrastar a pasta em app.netlify.com/drop.
 3. Opcional: domínio próprio (.com.br) e apontar o DNS para o host.
 
 ## Atualizar
-Depois de mudar qualquer arquivo, aumente a versão em `sw.js` (`poster-v17` para `poster-v18`);
+Depois de mudar qualquer arquivo, aumente a versão em `sw.js` (`poster-v18` para `poster-v19`);
 senão quem já visitou continua vendo a versão em cache.
 
 ## Limites conhecidos

@@ -84,7 +84,7 @@ body:not(.vazio):not(.pdf) .panel>.grp:first-child+.grp{margin-top:0;padding-top
 /* tela inicial: só a caixa de seleção de arquivo, grande e centralizada */
 .vazio .g{grid-template-columns:1fr;max-width:640px;margin:7vh auto 0}
 .vazio .panel{position:static;padding:0;border:0;background:none}
-.vazio .panel>:not(:first-child),.vazio .stage,.vazio .gt{display:none}
+.vazio .panel>:not(:first-child):not(#adv),.vazio .stage,.vazio .gt{display:none}
 .vazio #drop{padding:76px 24px;border-width:2px;background:var(--card);border-radius:20px}
 .vazio #drop svg{width:48px;height:48px;margin-bottom:12px}.vazio #drop strong{font-size:21px}
 .vazio .note{display:block}.vazio article{margin-top:88px}
@@ -247,7 +247,7 @@ function load(file){
   pdf=null; capped=false; lastPdfPage=0; $('pdfbox').hidden=true;
   revokeSrc();
   const im=new Image();
-  im.onload=()=>{revokeSrc();hcmManual=false;resetView();autoH(im.naturalWidth,im.naturalHeight);img=downscaleIfHuge(im);$('go').disabled=false;preview();};
+  im.onload=()=>{revokeSrc();hcmManual=false;resetView();autoH(im.naturalWidth,im.naturalHeight);img=downscaleIfHuge(im);$('go').disabled=false;preview();$('adv').open=true;};
   im.onerror=()=>{revokeSrc();msg('Não foi possível abrir a imagem.',true);};
   srcUrl=URL.createObjectURL(file); im.src=srcUrl;
 }
@@ -259,7 +259,7 @@ async function loadPdf(file){
     pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
     $('pg').max=pdf.numPages; $('pg').value=1; $('pn').textContent=pdf.numPages; $('pdfbox').hidden=false;
     resetView(); const v=(await pdf.getPage(1)).getViewport({scale:1}); hcmManual=false; lastPdfPage=1; autoH(v.width,v.height);
-    await renderPdf();
+    await renderPdf(); $('adv').open=true;
   }catch(e){
     pdf=null;
     msg(e&&e.name==='PasswordException'?'PDF protegido por senha.':'Não foi possível abrir o PDF. Use o site publicado ou http://localhost (file:// bloqueia o leitor de PDF).',true);
