@@ -1,6 +1,6 @@
 // Service worker: guarda o app no cache para funcionar offline.
 // Ao alterar qualquer arquivo, aumente o número da versão abaixo.
-const CACHE = 'poster-v17';
+const CACHE = 'poster-v18';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {

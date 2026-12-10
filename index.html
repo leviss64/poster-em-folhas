@@ -56,7 +56,7 @@ select:focus-visible,input:focus-visible,button:focus-visible,#drop:focus-visibl
 input[type=range]{width:100%;accent-color:var(--ac);margin:4px 0}
 .hint{font-size:12.5px;color:var(--mu);margin:6px 0 10px}
 .link{display:block;margin:8px auto 0;background:none;border:0;color:var(--mu);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
-#pv.mv{cursor:grab;touch-action:none}#pv.mv:active{cursor:grabbing}
+#pv{cursor:grab;touch-action:none}#pv:active{cursor:grabbing}
 .adv{padding-bottom:0}.adv>summary{display:flex;justify-content:space-between;align-items:center;list-style:none;font-size:13px;font-weight:600;color:var(--mu)}
 .adv>summary::-webkit-details-marker{display:none}
 .adv>summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform .15s}
@@ -148,12 +148,12 @@ dialog[open]{animation:pop .15s ease}@keyframes pop{from{opacity:0;transform:sca
 <label class="k"><input id="guides" type="checkbox" checked><span>Imprimir guias e numeração nas folhas</span></label>
 <label class="k"><input id="mapa" type="checkbox" checked><span>Mapa de montagem na 1ª página</span></label>
 <p class="hint">A prévia sempre mostra as divisões. Estas duas opções afetam só o PDF.</p>
-<h2 class="gt" style="margin-top:20px">Enquadramento</h2><label>Zoom</label><input id="zoom" type="range" min="50" max="500" value="100"><p class="hint">Arraste a prévia para mover a imagem. A roda do mouse também dá zoom. Para voltar ao automático, use "Centralizar imagem".</p></details>
+<h2 class="gt" style="margin-top:20px">Enquadramento</h2><label>Zoom</label><input id="zoom" type="range" min="50" max="500" value="100"><p class="hint">Arraste a prévia para mover a imagem — funciona sempre, sem precisar abrir esta seção. A roda do mouse também dá zoom quando esta seção está aberta. Para voltar ao automático, use "Centralizar imagem".</p></details>
 <div class="acts"><button id="go" disabled>Gerar PDF</button><button id="limpar" class="trash" type="button" title="Remover imagem e escolher outra" aria-label="Remover imagem e escolher outra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12a1.5 1.5 0 001.5 1.4h6.4a1.5 1.5 0 001.5-1.4l.8-12M10 11v5.5M14 11v5.5"/></svg></button></div>
 <p class="priv">Tudo é processado no seu navegador. Nada é enviado.</p>
 <button id="reset" class="link" type="button" title="Volta as configurações de folhas e impressão. A cor de destaque não muda.">Restaurar padrões</button>
 </aside>
-<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div>Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden></canvas></div><div class="bar"><p id="info"></p><button id="centro" class="mini" type="button" disabled>Centralizar imagem</button></div></section>
+<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div>Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden title="Arraste para mover a imagem"></canvas></div><div class="bar"><p id="info"></p><button id="centro" class="mini" type="button" disabled>Centralizar imagem</button></div></section>
 </div>
 <article>
 <h2>Como imprimir uma imagem ou PDF em tamanho de pôster</h2>
@@ -404,7 +404,7 @@ $('reset').onclick=()=>{ // volta só os parâmetros; a imagem carregada continu
   hcmManual=false; setVals(padrao); modoUI(); resetView(); saveCfg(); preview(); schedRender();
 };
 let drag=null;
-$('pv').addEventListener('pointerdown',e=>{if(!$('adv').open)return;drag={x:e.clientX,y:e.clientY};$('pv').setPointerCapture(e.pointerId);});
+$('pv').addEventListener('pointerdown',e=>{if(!img)return;drag={x:e.clientX,y:e.clientY};$('pv').setPointerCapture(e.pointerId);});
 $('pv').addEventListener('pointermove',e=>{
   if(!drag||!img)return;
   const f=cfg().gW/$('pv').clientWidth;
