@@ -172,7 +172,7 @@ dialog[open]{animation:pop .15s ease}@keyframes pop{from{opacity:0;transform:sca
 <dialog id="inst" aria-labelledby="it"><div class="dlg-in"><h2 id="it">Instalar no iPhone ou iPad</h2><p>Toque no botão Compartilhar do Safari e escolha “Adicionar à Tela de Início”.</p><div class="dlg-acts"><button id="ok" class="mini" type="button">Entendi</button></div></div></dialog>
 <script>
 const $=id=>document.getElementById(id);
-let img=null;
+let img=null, srcUrl=null, hcmManual=false, lastPdfPage=0;
 let view={z:1,x:0,y:0}, asp=null;
 const mm=v=>(v/10).toFixed(1).replace('.',',');
 function cfg(){
@@ -224,7 +224,19 @@ function preview(){
 }
 function resetView(){view={z:1,x:0,y:0};$('zoom').value=100;}
 function setZoom(z){view.z=Math.min(5,Math.max(.5,z));$('zoom').value=Math.round(view.z*100);preview();schedRender();}
-function autoH(w,h){asp=[w,h];if($('modo').value==='cm')$('hcm').value=(+$('wcm').value*h/w).toFixed(1);}
+function autoH(w,h){asp=[w,h];if($('modo').value==='cm'&&!hcmManual)$('hcm').value=(+$('wcm').value*h/w).toFixed(1);}
+// Reduz a imagem de origem uma só vez (fotos de celular passam de 8000 px e pesam na memória);
+// o pôster raramente precisa de mais que isso, e cada folha passava a redesenhar a imagem inteira.
+const MAXSRC=8000;
+function downscaleIfHuge(im){
+  const m=Math.max(im.naturalWidth,im.naturalHeight);
+  if(m<=MAXSRC)return im;
+  const s=MAXSRC/m, cv=document.createElement('canvas');
+  cv.width=Math.round(im.naturalWidth*s); cv.height=Math.round(im.naturalHeight*s);
+  cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+  return cv;
+}
+function revokeSrc(){if(srcUrl){URL.revokeObjectURL(srcUrl);srcUrl=null;}}
 let pdf=null, rtimer=0, rtoken=0, capped=false;
 const MAXSIDE=16000, MAXPX=80e6; // limites seguros de canvas
 function msg(t,warn){for(const id of ['info','note']){const e=$(id);e.textContent=t;e.style.color=warn?'var(--warn)':'';}}
@@ -232,10 +244,12 @@ function load(file){
   if(!file)return;
   if(file.type==='application/pdf'||/\.pdf$/i.test(file.name))return loadPdf(file);
   if(!file.type.startsWith('image/')){msg('Formato não suportado. Use uma imagem ou PDF.',true);return;}
-  pdf=null; capped=false; $('pdfbox').hidden=true;
+  pdf=null; capped=false; lastPdfPage=0; $('pdfbox').hidden=true;
+  revokeSrc();
   const im=new Image();
-  im.onload=()=>{resetView();autoH(im.naturalWidth,im.naturalHeight);img=im;$('go').disabled=false;preview();};
-  im.src=URL.createObjectURL(file);
+  im.onload=()=>{revokeSrc();hcmManual=false;resetView();autoH(im.naturalWidth,im.naturalHeight);img=downscaleIfHuge(im);$('go').disabled=false;preview();};
+  im.onerror=()=>{revokeSrc();msg('Não foi possível abrir a imagem.',true);};
+  srcUrl=URL.createObjectURL(file); im.src=srcUrl;
 }
 async function loadPdf(file){
   msg('Carregando PDF...');
@@ -244,7 +258,7 @@ async function loadPdf(file){
     lib.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdfjs/pdf.worker.min.mjs',location.href).href;
     pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
     $('pg').max=pdf.numPages; $('pg').value=1; $('pn').textContent=pdf.numPages; $('pdfbox').hidden=false;
-    resetView(); const v=(await pdf.getPage(1)).getViewport({scale:1}); autoH(v.width,v.height);
+    resetView(); const v=(await pdf.getPage(1)).getViewport({scale:1}); hcmManual=false; lastPdfPage=1; autoH(v.width,v.height);
     await renderPdf();
   }catch(e){
     pdf=null;
@@ -256,6 +270,7 @@ async function renderPdf(){
   if(!pdf)return;
   const tk=++rtoken, n=Math.min(pdf.numPages,Math.max(1,+$('pg').value||1));
   const page=await pdf.getPage(n), v1=page.getViewport({scale:1}), c=cfg();
+  if(n!==lastPdfPage){lastPdfPage=n;hcmManual=false;autoH(v1.width,v1.height);}
   const p=place(c,v1.width,v1.height);
   let sc=p.dw/25.4*(+$('dpi').value||150)/v1.width;
   const lim=Math.min(MAXSIDE/(Math.max(v1.width,v1.height)*sc),Math.sqrt(MAXPX/(v1.width*v1.height*sc*sc)));
@@ -373,17 +388,20 @@ function applyCor(){
   document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===v.toLowerCase()));
 }
 function modoUI(){const cm=$('modo').value==='cm';$('rowF').hidden=cm;$('rowC').hidden=!cm;}
+// 'guides' e 'mapa' só afetam o PDF gerado, não a imagem: não precisam re-rasterizar o PDF.
+const RASTER_IDS=new Set(['paper','ori','cols','rows','mar','ov','dpi','fit','modo','wcm','hcm']);
 IDS.filter(i=>i!=='cor').forEach(id=>$(id).addEventListener('input',()=>{
-  if(id==='modo'&&asp)autoH(asp[0],asp[1]);
-  modoUI();preview();schedRender();saveCfg();
+  if(id==='modo'){hcmManual=false;if(asp)autoH(asp[0],asp[1]);}
+  modoUI();preview();if(RASTER_IDS.has(id))schedRender();saveCfg();
 }));
+$('hcm').addEventListener('input',()=>{hcmManual=true;}); // altura digitada à mão não é mais sobrescrita pela largura
 $('wcm').addEventListener('input',()=>{if(asp)autoH(asp[0],asp[1]);preview();});
 $('cor').addEventListener('input',()=>{applyCor();saveCfg();});
 $('zoom').addEventListener('input',()=>setZoom($('zoom').value/100));
 $('centro').onclick=()=>{resetView();preview();schedRender();};
 $('reset').onclick=()=>{ // volta só os parâmetros; a imagem carregada continua
   const {cor,...padrao}=DEF; // a cor de destaque não é um parâmetro do pôster: continua como está
-  setVals(padrao); modoUI(); resetView(); saveCfg(); preview(); schedRender();
+  hcmManual=false; setVals(padrao); modoUI(); resetView(); saveCfg(); preview(); schedRender();
 };
 let drag=null;
 $('pv').addEventListener('pointerdown',e=>{if(!$('adv').open)return;drag={x:e.clientX,y:e.clientY};$('pv').setPointerCapture(e.pointerId);});
@@ -435,7 +453,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.tools'))paleta(fals
 document.addEventListener('keydown',e=>{if(e.key==='Escape')paleta(false);});
 const NOTE0=$('note').textContent;
 function removerImagem(){ // remove a imagem e volta à tela inicial
-  img=null; pdf=null; capped=false; asp=null; rtoken++; clearTimeout(rtimer);
+  revokeSrc(); img=null; pdf=null; capped=false; asp=null; hcmManual=false; lastPdfPage=0; rtoken++; clearTimeout(rtimer);
   resetView(); $('f').value=''; $('pv').hidden=true; $('ph').hidden=false; $('pdfbox').hidden=true;
   $('go').disabled=true; $('centro').disabled=true; $('advt').textContent='Ajuste fino'; $('info').textContent='';
   $('note').textContent=NOTE0; $('note').style.color='';
