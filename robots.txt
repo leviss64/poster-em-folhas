@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leviss64.github.io/poster-em-folhas/sitemap.xml

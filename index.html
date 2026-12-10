@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pôster em folhas: divida imagem ou PDF em folhas A4 para imprimir</title>
+<script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="theme-color" content="#c2410c">
+<meta name="description" content="Transforme uma imagem ou PDF em pôster: divida em folhas A4, A3 ou Carta, gere o PDF para imprimir e monte. Grátis, privado e funciona offline.">
+<link rel="canonical" href="https://leviss64.github.io/poster-em-folhas/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Pôster em folhas: imprima imagens e PDFs em tamanho gigante">
+<meta property="og:description" content="Divida em folhas A4/A3, baixe o PDF e monte o pôster. Tudo no navegador, sem enviar arquivos.">
+<meta property="og:url" content="https://leviss64.github.io/poster-em-folhas/"><meta property="og:image" content="https://leviss64.github.io/poster-em-folhas/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pôster em folhas","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#eceef1;--card:#fff;--tx:#16181d;--mu:#667080;--bd:#dde1e7;--ac:#c2410c;--on:#fff;--warn:#c2410c;--grid:#16181d0d;--table:#e3e6eb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#181b21;--tx:#eceef2;--mu:#98a0ad;--bd:#272b33;--grid:#ffffff0b;--table:#14171c;--warn:#fb923c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#181b21;--tx:#eceef2;--mu:#98a0ad;--bd:#272b33;--grid:#ffffff0b;--table:#14171c;--warn:#fb923c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.logo{width:44px;height:44px;flex:none}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.025em;font-weight:650;margin:0}
+.s{color:var(--mu);margin:2px 0 0}
+.g{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;position:sticky;top:16px}
+.grp+.grp{margin-top:20px;padding-top:20px;border-top:1px solid var(--bd)}
+.gt{font-size:13px;font-weight:600;color:var(--mu);margin:0 0 10px;letter-spacing:.01em}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 5px}
+.gt+label,.gt+#drop,.gt+.r{margin-top:0}
+select,input[type=number]{width:100%;height:40px;padding:0 11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;transition:border-color .15s,box-shadow .15s}
+select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+select:focus-visible,input:focus-visible,button:focus-visible,#drop:focus-visible{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 28%,transparent)}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r label{margin-top:12px}
+.k{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px;cursor:pointer}
+.k input{width:18px;height:18px;accent-color:var(--ac);margin:0}
+#drop{display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px dashed var(--bd);border-radius:12px;padding:20px 12px;text-align:center;color:var(--mu);cursor:pointer;transition:border-color .15s,background .15s}
+#drop svg{width:26px;height:26px;margin-bottom:6px;color:var(--ac)}
+#drop strong{color:var(--tx);font-weight:600}
+#drop:hover,#drop.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+#go{flex:1;min-width:0;height:46px;border:0;border-radius:12px;background:var(--ac);color:var(--on);font:inherit;font-weight:600;cursor:pointer;transition:filter .15s,transform .05s}
+#go:hover:not(:disabled){filter:brightness(1.07)}#go:active:not(:disabled){transform:translateY(1px)}
+#go:disabled{opacity:.4;cursor:not-allowed}
+.tools{margin-left:auto;display:flex;gap:8px}
+.theme{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);cursor:pointer;transition:border-color .15s}
+.theme:hover{border-color:var(--ac)}.theme svg{width:20px;height:20px}
+.theme[type=color]{padding:4px;cursor:pointer}.theme::-webkit-color-swatch-wrapper{padding:0}.theme::-webkit-color-swatch{border:0;border-radius:7px}.theme::-moz-color-swatch{border:0;border-radius:7px}
+input[type=range]{width:100%;accent-color:var(--ac);margin:4px 0}
+.hint{font-size:12.5px;color:var(--mu);margin:6px 0 10px}
+.link{display:block;margin:8px auto 0;background:none;border:0;color:var(--mu);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
+#pv.mv{cursor:grab;touch-action:none}#pv.mv:active{cursor:grabbing}
+.adv{padding-bottom:0}.adv>summary{display:flex;justify-content:space-between;align-items:center;list-style:none;font-size:13px;font-weight:600;color:var(--mu)}
+.adv>summary::-webkit-details-marker{display:none}
+.adv>summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.adv[open]>summary::after{transform:rotate(-135deg)}
+.adv .hint{margin:10px 0 14px}
+.acts{display:flex;gap:10px;margin-top:22px}
+.trash{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);cursor:pointer;transition:border-color .15s,color .15s}
+.trash:hover:not(:disabled),.trash:focus-visible{border-color:var(--ac);color:var(--ac)}.trash:disabled{opacity:.4;cursor:default}.trash svg{width:20px;height:20px}
+/* depois de carregar o arquivo, a caixa de seleção some (a lixeira remove e volta à tela inicial) */
+body:not(.vazio) #drop,body:not(.vazio) .note{display:none}
+body:not(.vazio):not(.pdf) .panel>.grp:first-child{display:none}
+body:not(.vazio):not(.pdf) .panel>.grp:first-child+.grp{margin-top:0;padding-top:0;border-top:0}
+#pdfbox label{margin-top:0}
+.priv{font-size:12.5px;color:var(--mu);text-align:center;margin:10px 0 0}
+.stage{background:var(--card);border:1px solid var(--bd);border-radius:18px;overflow:hidden}
+.table{display:flex;align-items:center;justify-content:center;min-height:440px;padding:28px;background-color:var(--table);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+#pv{display:block;max-width:100%;height:auto;background:#fff;border-radius:2px;box-shadow:0 1px 2px #0003,0 12px 32px -8px #0004}
+.ph{text-align:center;color:var(--mu);max-width:260px}
+.ph svg{width:96px;height:auto;margin-bottom:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;border-top:1px solid var(--bd);min-height:52px}
+#info{margin:0;font-size:13.5px;color:var(--mu)}
+.mini{flex:none;height:32px;padding:0 12px;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--tx);font:inherit;font-size:13px;cursor:pointer;transition:border-color .15s}
+.mini:hover:not(:disabled){border-color:var(--ac)}.mini:disabled{opacity:.4;cursor:default}
+.note{display:none;margin:14px 0 0;text-align:center;color:var(--mu);font-size:13.5px}
+/* tela inicial: só a caixa de seleção de arquivo, grande e centralizada */
+.vazio .g{grid-template-columns:1fr;max-width:640px;margin:7vh auto 0}
+.vazio .panel{position:static;padding:0;border:0;background:none}
+.vazio .panel>:not(:first-child),.vazio .stage,.vazio .gt{display:none}
+.vazio #drop{padding:76px 24px;border-width:2px;background:var(--card);border-radius:20px}
+.vazio #drop svg{width:48px;height:48px;margin-bottom:12px}.vazio #drop strong{font-size:21px}
+.vazio .note{display:block}.vazio article{margin-top:88px}
+.tools{position:relative}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--ac)}
+.pop{position:absolute;right:0;top:48px;z-index:5;width:230px;padding:14px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:0 12px 32px -8px #0005}
+.pop p{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mu)}
+.sws{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sw{width:100%;aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--tx)}
+.pop .cl{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 8px}.pop .cl p{margin:0}
+.sw.empty{border:1.5px dashed var(--bd);background:none;cursor:default}
+.hexrow{display:flex;align-items:center;gap:8px;margin-top:14px}
+.hexdot{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid var(--bd);background:var(--ac)}
+#hex{flex:1;min-width:0;height:36px;padding:0 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase}
+#hex:focus-visible{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 28%,transparent)}
+#conta{flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center}#conta svg{width:18px;height:18px}
+.vh{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+article{max-width:680px;margin:48px auto 0}
+article h2{font-size:20px;letter-spacing:-.015em;margin:32px 0 8px}
+article p,article li,summary+p{color:var(--mu)}article li{margin:3px 0}
+details{border-top:1px solid var(--bd);padding:12px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:820px){.g{grid-template-columns:1fr}.panel{position:static}.table{min-height:280px;padding:16px}h1{font-size:24px}}
+dialog{padding:0;border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);width:min(380px,calc(100vw - 32px));box-shadow:0 24px 60px -12px #0007}
+dialog::backdrop{background:rgba(10,12,16,.55);backdrop-filter:blur(2px)}
+dialog[open]{animation:pop .15s ease}@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.dlg-in{padding:24px}.dlg-in h2{font-size:18px;margin:0 0 6px;letter-spacing:-.01em}.dlg-in p{margin:0;color:var(--mu)}
+.dlg-acts{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.dlg-acts .mini{height:40px;padding:0 18px;font-size:14px}
+.mini.danger{background:#dc2626;border-color:#dc2626;color:#fff}.mini.danger:hover:not(:disabled){border-color:#dc2626;filter:brightness(1.08)}
+.theme.pill{display:flex;align-items:center;gap:8px;width:auto;padding:0 14px;font:inherit;font-size:14px}
+@media(max-width:560px){.pill .lbl{display:none}.theme.pill{width:40px;padding:0;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="vazio">
+<main>
+<header class="top"><svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="var(--ac)"/><g fill="var(--on)"><rect x="9" y="10" width="8.5" height="11" rx="1.5"/><rect x="18.7" y="10" width="8.5" height="11" rx="1.5"/><rect x="28.4" y="10" width="8.5" height="11" rx="1.5"/><rect x="9" y="23" width="8.5" height="11" rx="1.5"/><rect x="18.7" y="23" width="8.5" height="11" rx="1.5"/><rect x="28.4" y="23" width="8.5" height="11" rx="1.5"/></g></svg><div><h1>Pôster em folhas</h1><p class="s">Divida uma imagem ou PDF em folhas e imprima em tamanho gigante.</p></div><div class="tools"><button id="instalar" class="theme pill" type="button" hidden title="Instalar como app" aria-label="Instalar como app"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg><span class="lbl">Instalar app</span></button><button id="corbtn" class="theme" type="button" aria-label="Cor de destaque" title="Cor de destaque" aria-expanded="false"><span class="dot"></span></button><button id="tema" class="theme" type="button" aria-label="Alternar entre tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg></button><div id="paleta" class="pop" hidden><p>Cor de destaque</p><div class="sws" id="sws"></div><div class="cl"><p>Personalizadas</p><button id="limparcor" class="link" type="button" style="margin:0" hidden>Limpar</button></div><div class="sws" id="cus"></div><div class="hexrow"><span id="hexsw" class="hexdot"></span><input id="hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#RRGGBB" aria-label="Código da cor, por exemplo #E53935"><button id="conta" class="mini" type="button" title="Capturar cor da tela" aria-label="Capturar cor da tela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5l3 3M4 20l1-4 8.5-8.5 3 3L8 19l-4 1zM15.5 5.5l1-1a2.1 2.1 0 013 3l-1 1"/></svg></button></div>
+<p id="hexerr" class="hint" style="margin:6px 0 0" hidden>Use um código como #E53935.</p><input id="cor" class="vh" type="color" value="#c2410c" tabindex="-1" aria-hidden="true"></div></div></header>
+<div class="g">
+<aside class="panel">
+<section class="grp"><h2 class="gt">Arquivo</h2>
+<div id="drop" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg><strong>Escolher imagem ou PDF</strong><span>ou arraste para cá</span><input id="f" type="file" accept="image/*,application/pdf" hidden></div>
+<p id="note" class="note">Tudo é processado no seu navegador. Você também pode colar com Ctrl+V.</p><div id="pdfbox" hidden><label>Página do PDF (de <span id="pn"></span>)</label><input id="pg" type="number" min="1" value="1"></div></section>
+<section class="grp"><h2 class="gt">Folhas</h2>
+<div class="r"><div><label>Papel</label><select id="paper"><option value="210,297">A4</option><option value="297,420">A3</option><option value="148,210">A5</option><option value="215.9,279.4">Carta</option></select></div>
+<div><label>Orientação</label><select id="ori"><option value="p">Retrato</option><option value="l">Paisagem</option></select></div>
+</div>
+<label>Definir por</label><select id="modo"><option value="folhas">Número de folhas</option><option value="cm">Tamanho final (cm)</option></select>
+<div class="r" id="rowF"><div><label>Colunas</label><input id="cols" type="number" min="1" max="20" value="3"></div><div><label>Linhas</label><input id="rows" type="number" min="1" max="20" value="2"></div></div>
+<div class="r" id="rowC" hidden><div><label>Largura (cm)</label><input id="wcm" type="number" min="10" step="1" value="60"></div><div><label>Altura (cm)</label><input id="hcm" type="number" min="10" step="1" value="60"></div></div></section>
+<details id="adv" class="grp adv"><summary id="advt">Ajuste fino</summary>
+<p class="hint">Opcional: os valores padrão já funcionam bem.</p>
+<h2 class="gt">Impressão</h2>
+<div class="r"><div><label>Margem (mm)</label><input id="mar" type="number" min="0" max="30" value="5"></div>
+<div><label>Sobreposição (mm)</label><input id="ov" type="number" min="0" max="40" value="0"></div>
+<div><label>Resolução (dpi)</label><input id="dpi" type="number" min="72" max="300" value="150"></div></div>
+<p class="hint">Sobreposição repete uma faixa entre folhas vizinhas para facilitar a colagem. Com 0, as folhas se unem borda a borda.</p>
+<label>Ajuste da imagem</label>
+<select id="fit"><option value="cover">Preencher (corta as bordas)</option><option value="contain">Caber inteira (sobra branco)</option><option value="stretch">Esticar</option></select>
+<label class="k"><input id="guides" type="checkbox" checked><span>Imprimir guias e numeração nas folhas</span></label>
+<label class="k"><input id="mapa" type="checkbox" checked><span>Mapa de montagem na 1ª página</span></label>
+<p class="hint">A prévia sempre mostra as divisões. Estas duas opções afetam só o PDF.</p>
+<h2 class="gt" style="margin-top:20px">Enquadramento</h2><label>Zoom</label><input id="zoom" type="range" min="50" max="500" value="100"><p class="hint">Arraste a prévia para mover a imagem. A roda do mouse também dá zoom. Para voltar ao automático, use "Centralizar imagem".</p></details>
+<div class="acts"><button id="go" disabled>Gerar PDF</button><button id="limpar" class="trash" type="button" title="Remover imagem e escolher outra" aria-label="Remover imagem e escolher outra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12a1.5 1.5 0 001.5 1.4h6.4a1.5 1.5 0 001.5-1.4l.8-12M10 11v5.5M14 11v5.5"/></svg></button></div>
+<p class="priv">Tudo é processado no seu navegador. Nada é enviado.</p>
+<button id="reset" class="link" type="button" title="Volta as configurações de folhas e impressão. A cor de destaque não muda.">Restaurar padrões</button>
+</aside>
+<section class="stage"><div class="table"><div id="ph" class="ph"><svg viewBox="0 0 96 70" aria-hidden="true"><g fill="var(--card)" stroke="var(--mu)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"><rect x="6" y="3" width="26" height="32" rx="2"/><rect x="35" y="3" width="26" height="32" rx="2"/><rect x="64" y="3" width="26" height="32" rx="2"/><rect x="6" y="35" width="26" height="32" rx="2"/><rect x="35" y="35" width="26" height="32" rx="2"/><rect x="64" y="35" width="26" height="32" rx="2"/></g></svg><div>Sua prévia aparece aqui, já dividida em folhas.</div></div><canvas id="pv" hidden></canvas></div><div class="bar"><p id="info"></p><button id="centro" class="mini" type="button" disabled>Centralizar imagem</button></div></section>
+</div>
+<article>
+<h2>Como imprimir uma imagem ou PDF em tamanho de pôster</h2>
+<p>Esta ferramenta divide uma imagem (ou uma página de PDF) em várias folhas comuns de impressora. Você imprime cada folha, recorta as margens ao longo das guias e cola as bordas para formar o pôster.</p>
+<ol><li>Carregue a imagem ou o PDF.</li><li>Escolha o papel e defina o tamanho final em centímetros ou o número de folhas.</li><li>Confira a prévia: as linhas tracejadas mostram os cortes e os números mostram a ordem.</li><li>Clique em “Gerar PDF”, imprima em 100% (sem “ajustar à página”) e monte.</li></ol>
+<p>Exemplo: 3 colunas × 2 linhas de folhas A4 em retrato, com margem de 5 mm, resultam em um pôster de cerca de 60 × 57 cm.</p>
+<h2>Perguntas frequentes</h2>
+<details><summary>Meus arquivos são enviados para algum servidor?</summary><p>Não. Todo o processamento acontece no seu navegador; a imagem ou o PDF nunca saem do seu aparelho.</p></details>
+<details><summary>Funciona sem internet?</summary><p>Sim. Depois da primeira visita, o site pode ser instalado como aplicativo (botão “Instalar app”, no topo) e usado offline. O leitor de PDF é baixado só quando você carrega um PDF pela primeira vez.</p></details>
+<details><summary>Qual resolução preciso para um bom resultado?</summary><p>Para pôsteres vistos de longe, cerca de 100 a 150 dpi já funcionam; para ver de perto, 200 a 300 dpi. A página mostra a resolução efetiva da sua imagem no tamanho escolhido e avisa quando ela está baixa.</p></details>
+<details><summary>Como os PDFs são tratados?</summary><p>A página escolhida é convertida em imagem já na resolução necessária para o tamanho final do pôster, dentro dos limites do navegador. Por isso, desenhos vetoriais ficam nítidos, mas deixam de ser vetor no PDF gerado.</p></details>
+<details><summary>Para que serve a sobreposição?</summary><p>Cada folha repete uma faixa da vizinha, o que facilita colar uma sobre a outra sem desalinhar a imagem. As linhas tracejadas em cada folha mostram onde a folha vizinha começa. Por padrão ela é zero, e as folhas se encontram borda a borda.</p></details>
+</article>
+</main>
+<dialog id="confirma" aria-labelledby="ct"><div class="dlg-in"><h2 id="ct">Remover a imagem?</h2><p>Você poderá escolher outra em seguida. As suas configurações continuam salvas.</p><div class="dlg-acts"><button id="nao" class="mini" type="button" autofocus>Cancelar</button><button id="sim" class="mini danger" type="button">Remover</button></div></div></dialog>
+<dialog id="inst" aria-labelledby="it"><div class="dlg-in"><h2 id="it">Instalar no iPhone ou iPad</h2><p>Toque no botão Compartilhar do Safari e escolha “Adicionar à Tela de Início”.</p><div class="dlg-acts"><button id="ok" class="mini" type="button">Entendi</button></div></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+let img=null;
+let view={z:1,x:0,y:0}, asp=null;
+const mm=v=>(v/10).toFixed(1).replace('.',',');
+function cfg(){
+  let [w,h]=$('paper').value.split(',').map(Number);
+  if($('ori').value==='l')[w,h]=[h,w];
+  const m=Math.max(0,+$('mar').value||0), pw=w-2*m, ph=h-2*m;
+  const ov=Math.min(Math.max(0,+$('ov').value||0),Math.min(pw,ph)/2), sx=pw-ov, sy=ph-ov;
+  let cols,rows,W,H,req=null;
+  if($('modo').value==='cm'){
+    req=[Math.max(100,(+$('wcm').value||10)*10),Math.max(100,(+$('hcm').value||10)*10)];
+    cols=Math.max(1,Math.round((req[0]-ov)/sx)); rows=Math.max(1,Math.round((req[1]-ov)/sy));
+    W=cols*sx+ov; H=rows*sy+ov; // número inteiro de folhas: a imagem preenche tudo
+  }else{
+    cols=Math.max(1,+$('cols').value||1); rows=Math.max(1,+$('rows').value||1);
+    W=cols*sx+ov; H=rows*sy+ov;
+  }
+  return {w,h,m,ov,pw,ph,sx,sy,cols,rows,W,H,req,gW:cols*sx+ov,gH:rows*sy+ov};
+}
+// posição da imagem (mm) no pôster, com zoom e deslocamento do enquadramento
+function place(c,iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height){
+  const mode=$('fit').value; let dw=c.W, dh=c.H;
+  if(mode!=='stretch'){const s=(mode==='cover'?Math.max:Math.min)(c.W/iw,c.H/ih);dw=iw*s;dh=ih*s;}
+  dw*=view.z; dh*=view.z;
+  return {x:(c.W-dw)/2+view.x,y:(c.H-dh)/2+view.y,dw,dh};
+}
+function drawPoster(x,c,p,S,tx=0,ty=0){ // desenha a imagem recortada à área do pôster
+  x.save();x.beginPath();x.rect(-tx*S,-ty*S,c.W*S,c.H*S);x.clip();
+  x.drawImage(img,(p.x-tx)*S,(p.y-ty)*S,p.dw*S,p.dh*S);x.restore();
+}
+function preview(){
+  if(!img)return;
+  document.body.classList.remove('vazio'); document.body.classList.toggle('pdf',!!pdf);
+  const c=cfg(), p=place(c), cv=$('pv'), S=900/c.gW;
+  cv.width=900; cv.height=Math.round(c.gH*S);
+  const x=cv.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height);
+  drawPoster(x,c,p,S);
+  x.strokeStyle='rgba(220,38,38,.85)'; x.lineWidth=2; x.setLineDash([8,6]);
+  x.font='bold 16px system-ui'; x.fillStyle='rgba(220,38,38,.95)';
+  for(let j=0;j<c.rows;j++)for(let i=0;i<c.cols;i++){
+    x.strokeRect(i*c.sx*S,j*c.sy*S,c.pw*S,c.ph*S);
+    x.fillText(j*c.cols+i+1,i*c.sx*S+8,j*c.sy*S+22);
+  }
+  $('pv').hidden=false; $('ph').hidden=true;
+  const ch=view.z!==1||Math.abs(view.x)>.01||Math.abs(view.y)>.01;
+  $('advt').textContent=ch?'Ajuste fino (enquadramento alterado)':'Ajuste fino'; $('centro').disabled=!ch;
+  const eff=Math.round((img.naturalWidth||img.width)/(p.dw/25.4));
+  msg(`${c.cols*c.rows} folhas (${c.cols} × ${c.rows}). Pôster final de ${mm(c.W)} × ${mm(c.H)} cm.`+(c.req&&(Math.abs(c.req[0]-c.W)>5||Math.abs(c.req[1]-c.H)>5)?` Ajustado a um número inteiro de folhas (pedido: ${mm(c.req[0])} × ${mm(c.req[1])} cm).`:'')+` Resolução efetiva: ~${eff} dpi.`+(capped?' Limitada pelo navegador.':'')+(eff<100?' Baixa para este tamanho.':''),eff<100);
+}
+function resetView(){view={z:1,x:0,y:0};$('zoom').value=100;}
+function setZoom(z){view.z=Math.min(5,Math.max(.5,z));$('zoom').value=Math.round(view.z*100);preview();schedRender();}
+function autoH(w,h){asp=[w,h];if($('modo').value==='cm')$('hcm').value=(+$('wcm').value*h/w).toFixed(1);}
+let pdf=null, rtimer=0, rtoken=0, capped=false;
+const MAXSIDE=16000, MAXPX=80e6; // limites seguros de canvas
+function msg(t,warn){for(const id of ['info','note']){const e=$(id);e.textContent=t;e.style.color=warn?'var(--warn)':'';}}
+function load(file){
+  if(!file)return;
+  if(file.type==='application/pdf'||/\.pdf$/i.test(file.name))return loadPdf(file);
+  if(!file.type.startsWith('image/')){msg('Formato não suportado. Use uma imagem ou PDF.',true);return;}
+  pdf=null; capped=false; $('pdfbox').hidden=true;
+  const im=new Image();
+  im.onload=()=>{resetView();autoH(im.naturalWidth,im.naturalHeight);img=im;$('go').disabled=false;preview();};
+  im.src=URL.createObjectURL(file);
+}
+async function loadPdf(file){
+  msg('Carregando PDF...');
+  try{
+    const lib=await import('./vendor/pdfjs/pdf.min.mjs'); // só baixa quando necessário
+    lib.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdfjs/pdf.worker.min.mjs',location.href).href;
+    pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    $('pg').max=pdf.numPages; $('pg').value=1; $('pn').textContent=pdf.numPages; $('pdfbox').hidden=false;
+    resetView(); const v=(await pdf.getPage(1)).getViewport({scale:1}); autoH(v.width,v.height);
+    await renderPdf();
+  }catch(e){
+    pdf=null;
+    msg(e&&e.name==='PasswordException'?'PDF protegido por senha.':'Não foi possível abrir o PDF. Use o site publicado ou http://localhost (file:// bloqueia o leitor de PDF).',true);
+  }
+}
+// rasteriza a página já na resolução que o pôster pede (dpi de impressão × tamanho final)
+async function renderPdf(){
+  if(!pdf)return;
+  const tk=++rtoken, n=Math.min(pdf.numPages,Math.max(1,+$('pg').value||1));
+  const page=await pdf.getPage(n), v1=page.getViewport({scale:1}), c=cfg();
+  const p=place(c,v1.width,v1.height);
+  let sc=p.dw/25.4*(+$('dpi').value||150)/v1.width;
+  const lim=Math.min(MAXSIDE/(Math.max(v1.width,v1.height)*sc),Math.sqrt(MAXPX/(v1.width*v1.height*sc*sc)));
+  capped=lim<1; if(capped)sc*=lim;
+  const vp=page.getViewport({scale:sc}), cv=document.createElement('canvas');
+  cv.width=Math.ceil(vp.width); cv.height=Math.ceil(vp.height);
+  const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height);
+  msg('Rasterizando página '+n+' ('+cv.width+' × '+cv.height+' px)...');
+  await page.render({canvas:cv,canvasContext:x,viewport:vp}).promise;
+  if(tk!==rtoken)return;
+  img=cv; $('go').disabled=false; preview();
+}
+function schedRender(){if(!pdf)return;clearTimeout(rtimer);rtimer=setTimeout(renderPdf,500);}
+$('drop').onclick=()=>$('f').click();
+$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('f').click();}};
+$('f').onchange=e=>load(e.target.files[0]);
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('on');};
+$('drop').ondragleave=()=>$('drop').classList.remove('on');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('on');load(e.dataTransfer.files[0]);};
+
+$('pg').addEventListener('input',schedRender);
+
+// Gerador mínimo de PDF (uma imagem JPEG por página), sem bibliotecas
+function buildPDF(pages,c,g){
+  const K=72/25.4, W=c.w*K, H=c.h*K, f=v=>(+v).toFixed(2);
+  const parts=[], offs=[]; let len=0;
+  const add=d=>{
+    if(typeof d==='string'){const u=new Uint8Array(d.length);for(let i=0;i<d.length;i++)u[i]=d.charCodeAt(i)&255;d=u;}
+    parts.push(d); len+=d.length;
+  };
+  const obj=(n,fn)=>{offs[n]=len;add(n+' 0 obj\n');fn();add('\nendobj\n');};
+  const N=3+pages.length*3;
+  add('%PDF-1.4\n');
+  obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2,()=>add('<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(4+3*i)+' 0 R').join(' ')+'] >>'));
+  obj(3,()=>add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'));
+  pages.forEach((pg,i)=>{
+    const P=4+3*i, C=P+1, I=P+2, m=c.m*K, w=c.pw*K, h=c.ph*K, y=H-m-h;
+    obj(P,()=>add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+f(W)+' '+f(H)+'] /Resources << /XObject << /Im '+I+' 0 R >> /Font << /F1 3 0 R >> >> /Contents '+C+' 0 R >>'));
+    let s='q '+f(w)+' 0 0 '+f(h)+' '+f(m)+' '+f(y)+' cm /Im Do Q\n';
+    if(g&&!pg.nog){
+      s+='0.4 w 0.45 G '+f(m)+' '+f(y)+' '+f(w)+' '+f(h)+' re S\n';
+      (pg.ln||[]).forEach(l=>{s+='[3 3] 0 d '+f(m+l[0]*K)+' '+f(H-m-l[1]*K)+' m '+f(m+l[2]*K)+' '+f(H-m-l[3]*K)+' l S [] 0 d\n';});
+      if(c.m>=4)s+='BT /F1 7 Tf 0.35 g '+f(m)+' '+f(y+h+3)+' Td ('+pg.label+') Tj ET\n';
+    }
+    obj(C,()=>add('<< /Length '+s.length+' >>\nstream\n'+s+'endstream'));
+    obj(I,()=>{
+      add('<< /Type /XObject /Subtype /Image /Width '+pg.iw+' /Height '+pg.ih+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+pg.jpg.length+' >>\nstream\n');
+      add(pg.jpg); add('\nendstream');
+    });
+  });
+  const xr=len;
+  add('xref\n0 '+(N+1)+'\n0000000000 65535 f \n');
+  for(let n=1;n<=N;n++)add(String(offs[n]).padStart(10,'0')+' 00000 n \n');
+  add('trailer\n<< /Size '+(N+1)+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'});
+}
+
+async function mapPage(c,p){ // 1ª página: miniatura do pôster com a numeração das folhas
+  const k=100/25.4, cv=document.createElement('canvas'); cv.width=Math.round(c.pw*k); cv.height=Math.round(c.ph*k);
+  const x=cv.getContext('2d'), pad=40, top=130, S=Math.min((cv.width-2*pad)/c.gW,(cv.height-top-pad)/c.gH);
+  x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height);
+  x.fillStyle='#111'; x.font='bold 30px sans-serif'; x.fillText('Mapa de montagem',pad,58);
+  x.fillStyle='#555'; x.font='17px sans-serif';
+  x.fillText(`${c.cols} × ${c.rows} folhas, pôster de ${mm(c.W)} × ${mm(c.H)} cm${c.ov?`, sobreposição de ${c.ov} mm`:''}`,pad,88);
+  x.fillText('Monte na ordem dos números, da esquerda para a direita e de cima para baixo.',pad,110);
+  x.save(); x.translate((cv.width-c.gW*S)/2,top); drawPoster(x,c,p,S);
+  x.strokeStyle='#dc2626'; x.lineWidth=2; x.setLineDash([8,6]); x.textAlign='center'; x.textBaseline='middle';
+  x.font='bold '+Math.round(Math.min(c.pw,c.ph)*S*.3)+'px sans-serif'; x.lineJoin='round';
+  for(let j=0;j<c.rows;j++)for(let i=0;i<c.cols;i++){
+    x.strokeRect(i*c.sx*S,j*c.sy*S,c.pw*S,c.ph*S);
+    const cx=(i*c.sx+c.pw/2)*S, cy=(j*c.sy+c.ph/2)*S, t=String(j*c.cols+i+1);
+    x.setLineDash([]); x.lineWidth=8; x.strokeStyle='#fff'; x.strokeText(t,cx,cy); x.fillStyle='#dc2626'; x.fillText(t,cx,cy);
+    x.setLineDash([8,6]); x.lineWidth=2; x.strokeStyle='#dc2626';
+  }
+  x.restore();
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));
+  return {jpg:new Uint8Array(await blob.arrayBuffer()),iw:cv.width,ih:cv.height,label:'',nog:true};
+}
+$('go').onclick=async()=>{
+  const c=cfg(), p=place(c), k=(+$('dpi').value||150)/25.4, g=$('guides').checked;
+  const cv=document.createElement('canvas'); cv.width=Math.round(c.pw*k); cv.height=Math.round(c.ph*k);
+  const x=cv.getContext('2d'), pages=[];
+  $('go').disabled=true; $('limpar').disabled=true;
+  if($('mapa').checked)pages.push(await mapPage(c,p));
+  let n=0;
+  for(let j=0;j<c.rows;j++)for(let i=0;i<c.cols;i++){
+    n++; $('go').textContent='Gerando folha '+n+' de '+(c.cols*c.rows)+'...';
+    await new Promise(r=>setTimeout(r));
+    x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height);
+    drawPoster(x,c,p,k,i*c.sx,j*c.sy);
+    const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)), ln=[];
+    if(c.ov>0){
+      if(i>0)ln.push([c.ov,0,c.ov,c.ph]); if(i<c.cols-1)ln.push([c.pw-c.ov,0,c.pw-c.ov,c.ph]);
+      if(j>0)ln.push([0,c.ov,c.pw,c.ov]); if(j<c.rows-1)ln.push([0,c.ph-c.ov,c.pw,c.ph-c.ov]);
+    }
+    pages.push({jpg:new Uint8Array(await blob.arrayBuffer()),iw:cv.width,ih:cv.height,ln,
+      label:'Folha '+n+' - linha '+(j+1)+', coluna '+(i+1)});
+  }
+  const url=URL.createObjectURL(buildPDF(pages,c,g));
+  const a=document.createElement('a'); a.href=url; a.download='poster.pdf'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  $('go').textContent='Gerar PDF'; $('go').disabled=false; $('limpar').disabled=false;
+};
+
+// Configurações salvas neste navegador (inclui a cor de destaque)
+const IDS=['paper','ori','cols','rows','mar','ov','dpi','fit','guides','mapa','modo','wcm','hcm','cor'];
+function setVals(o){IDS.forEach(i=>{if(!(i in o))return;const e=$(i);if(e.type==='checkbox')e.checked=!!o[i];else e.value=o[i];});}
+function saveCfg(){const o={v:2};IDS.forEach(i=>{const e=$(i);o[i]=e.type==='checkbox'?e.checked:e.value;});try{localStorage.setItem('poster-cfg',JSON.stringify(o));}catch(e){}}
+function loadCfg(){try{const o=JSON.parse(localStorage.getItem('poster-cfg')||'{}');if(o.v!==2)delete o.ov;setVals(o);}catch(e){}} // v2: ignora a sobreposição salva por versões antigas
+function applyCor(){
+  const v=$('cor').value, n=parseInt(v.slice(1),16), L=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255), r=document.documentElement.style;
+  r.setProperty('--ac',v); r.setProperty('--on',L>150?'#111':'#fff');
+  $('hex').value=v.toUpperCase(); $('hexsw').style.background=v; $('hexerr').hidden=true;
+  document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===v.toLowerCase()));
+}
+function modoUI(){const cm=$('modo').value==='cm';$('rowF').hidden=cm;$('rowC').hidden=!cm;}
+IDS.filter(i=>i!=='cor').forEach(id=>$(id).addEventListener('input',()=>{
+  if(id==='modo'&&asp)autoH(asp[0],asp[1]);
+  modoUI();preview();schedRender();saveCfg();
+}));
+$('wcm').addEventListener('input',()=>{if(asp)autoH(asp[0],asp[1]);preview();});
+$('cor').addEventListener('input',()=>{applyCor();saveCfg();});
+$('zoom').addEventListener('input',()=>setZoom($('zoom').value/100));
+$('centro').onclick=()=>{resetView();preview();schedRender();};
+$('reset').onclick=()=>{ // volta só os parâmetros; a imagem carregada continua
+  const {cor,...padrao}=DEF; // a cor de destaque não é um parâmetro do pôster: continua como está
+  setVals(padrao); modoUI(); resetView(); saveCfg(); preview(); schedRender();
+};
+let drag=null;
+$('pv').addEventListener('pointerdown',e=>{if(!$('adv').open)return;drag={x:e.clientX,y:e.clientY};$('pv').setPointerCapture(e.pointerId);});
+$('pv').addEventListener('pointermove',e=>{
+  if(!drag||!img)return;
+  const f=cfg().gW/$('pv').clientWidth;
+  view.x+=(e.clientX-drag.x)*f; view.y+=(e.clientY-drag.y)*f; drag={x:e.clientX,y:e.clientY}; preview();
+});
+$('pv').addEventListener('pointerup',()=>{if(drag){drag=null;schedRender();}});
+$('pv').addEventListener('wheel',e=>{if(!$('adv').open)return;e.preventDefault();setZoom(view.z*(e.deltaY<0?1.08:1/1.08));},{passive:false});
+addEventListener('paste',e=>{ // Ctrl+V com imagem ou PDF copiado
+  const f=[...(e.clipboardData?e.clipboardData.files:[])].find(f=>f.type.startsWith('image/')||f.type==='application/pdf');
+  if(f){e.preventDefault();load(f);}
+});
+$('adv').addEventListener('toggle',()=>$('pv').classList.toggle('mv',$('adv').open));
+const CORES=[['#e53935','Vermelho'],['#fb8c00','Laranja'],['#fdd835','Amarelo'],['#43a047','Verde'],['#00a6a6','Turquesa'],['#1e88e5','Azul'],['#3949ab','Índigo'],['#8e24aa','Roxo'],['#d81b60','Rosa'],['#757575','Cinza']];
+CORES.forEach(([h,n])=>{const b=document.createElement('button');b.type='button';b.className='sw';b.dataset.c=h;b.title=n;b.setAttribute('aria-label',n);b.style.background=h;
+  b.onclick=()=>{$('cor').value=h;$('cor').dispatchEvent(new Event('input'));};$('sws').append(b);});
+const PRESET=CORES.map(c=>c[0]);
+let custom=[]; try{custom=(JSON.parse(localStorage.getItem('poster-cores')||'[]')||[]).filter(c=>/^#[0-9a-f]{6}$/.test(c)).slice(0,5);}catch(e){}
+function renderCus(){ // uma fileira de 5 espaços: cores salvas e espaços vazios
+  const g=$('cus'); g.textContent='';
+  for(let i=0;i<5;i++){
+    const h=custom[i], b=document.createElement(h?'button':'span'); b.className=h?'sw':'sw empty';
+    if(h){b.type='button';b.dataset.c=h;b.title=h;b.setAttribute('aria-label','Cor '+h);b.style.background=h;b.onclick=()=>{$('cor').value=h;$('cor').dispatchEvent(new Event('input'));};}
+    g.append(b);
+  }
+  $('limparcor').hidden=!custom.length;
+}
+function addCustom(v){ // guarda a cor escolhida no seletor (as predefinidas não entram)
+  v=v.toLowerCase(); if(PRESET.includes(v))return;
+  custom=[v,...custom.filter(c=>c!==v)].slice(0,5);
+  try{localStorage.setItem('poster-cores',JSON.stringify(custom));}catch(e){}
+  renderCus(); applyCor();
+}
+$('cor').addEventListener('change',()=>addCustom($('cor').value)); // 'change' só dispara ao confirmar a cor no seletor
+$('limparcor').onclick=()=>{custom=[];try{localStorage.removeItem('poster-cores');}catch(e){}renderCus();};
+const paleta=open=>{$('paleta').hidden=!open;$('corbtn').setAttribute('aria-expanded',open);};
+$('corbtn').onclick=()=>paleta($('paleta').hidden);
+const okHex=v=>/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v.trim());
+const normHex=v=>{v=v.trim().replace(/^#?/,'#').toLowerCase();return v.length===4?'#'+[...v.slice(1)].map(c=>c+c).join(''):v;};
+const setCor=v=>{$('cor').value=v;$('cor').dispatchEvent(new Event('input'));$('cor').dispatchEvent(new Event('change'));};
+$('hex').addEventListener('input',()=>{const v=$('hex').value,ok=okHex(v);$('hexerr').hidden=ok||!v.trim();$('hexsw').style.background=ok?normHex(v):'';});
+$('hex').addEventListener('change',()=>{if(okHex($('hex').value))setCor(normHex($('hex').value));});
+$('hex').addEventListener('keydown',e=>{if(e.key==='Enter'&&okHex($('hex').value))setCor(normHex($('hex').value));});
+if('EyeDropper' in window){$('conta').onclick=async()=>{try{setCor((await new EyeDropper().open()).sRGBHex.toLowerCase());}catch(e){}};} // conta-gotas (Chrome/Edge)
+else{$('conta').title='Escolher cor';$('conta').setAttribute('aria-label','Escolher cor');$('conta').onclick=()=>$('cor').click();} // outros navegadores: seletor nativo
+document.addEventListener('click',e=>{if(!e.target.closest('.tools'))paleta(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')paleta(false);});
+const NOTE0=$('note').textContent;
+function removerImagem(){ // remove a imagem e volta à tela inicial
+  img=null; pdf=null; capped=false; asp=null; rtoken++; clearTimeout(rtimer);
+  resetView(); $('f').value=''; $('pv').hidden=true; $('ph').hidden=false; $('pdfbox').hidden=true;
+  $('go').disabled=true; $('centro').disabled=true; $('advt').textContent='Ajuste fino'; $('info').textContent='';
+  $('note').textContent=NOTE0; $('note').style.color='';
+  document.body.classList.add('vazio'); document.body.classList.remove('pdf');
+}
+const dlg=$('confirma');
+$('limpar').onclick=()=>{if(dlg.showModal)dlg.showModal();else removerImagem();}; // pede confirmação antes de apagar
+$('nao').onclick=()=>dlg.close();
+$('sim').onclick=()=>{dlg.close();removerImagem();};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();}); // clicar no fundo escurecido cancela
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();if(e.target.closest&&e.target.closest('#drop'))return;load(e.dataTransfer.files[0]);}); // soltar um novo arquivo em qualquer ponto
+// Limpa cópias de arquivos que uma versão anterior guardou neste navegador
+try{indexedDB.deleteDatabase('poster');}catch(e){}
+
+// Instalar como app (Chrome/Edge usam o aviso do navegador; iPhone/iPad mostram instruções)
+let evi=null;
+const stand=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();evi=e;if(!stand)$('instalar').hidden=false;});
+addEventListener('appinstalled',()=>{evi=null;$('instalar').hidden=true;});
+if(ios&&!stand)$('instalar').hidden=false;
+$('instalar').onclick=async()=>{
+  if(evi){evi.prompt();try{await evi.userChoice;}catch(e){}evi=null;$('instalar').hidden=true;}
+  else $('inst').showModal();
+};
+$('ok').onclick=()=>$('inst').close();
+$('inst').addEventListener('click',e=>{if(e.target===$('inst'))$('inst').close();});
+const DEF={}; IDS.forEach(i=>{const e=$(i);DEF[i]=e.type==='checkbox'?e.checked:e.value;});
+// cor salva por versões antigas vira personalizada; a cor padrão não
+loadCfg(); if(/^#[0-9a-f]{6}$/i.test($('cor').value)&&$('cor').value.toLowerCase()!==DEF.cor.toLowerCase())addCustom($('cor').value); renderCus(); applyCor(); modoUI();
+
+// Tema: segue o sistema até a pessoa escolher; a escolha fica salva neste navegador
+(function(){
+  const r=document.documentElement, mq=matchMedia('(prefers-color-scheme: dark)'), b=$('tema');
+  const dark=()=>r.dataset.theme?r.dataset.theme==='dark':mq.matches;
+  const sync=()=>{b.title=dark()?'Mudar para o tema claro':'Mudar para o tema escuro';};
+  b.onclick=()=>{const t=dark()?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('tema',t);}catch(e){}sync();};
+  mq.addEventListener('change',sync); sync();
+})();
+
+// PWA: registra o service worker (só funciona em https ou localhost)
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
