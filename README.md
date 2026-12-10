@@ -29,7 +29,7 @@ Alternativas: Cloudflare Pages ou arrastar a pasta em app.netlify.com/drop.
 3. Opcional: domínio próprio (.com.br) e apontar o DNS para o host.
 
 ## Atualizar
-Depois de mudar qualquer arquivo, aumente a versão em `sw.js` (`poster-v19` para `poster-v20`);
+Depois de mudar qualquer arquivo, aumente a versão em `sw.js` (`poster-v20` para `poster-v21`);
 senão quem já visitou continua vendo a versão em cache.
 
 ## Limites conhecidos
@@ -37,5 +37,5 @@ senão quem já visitou continua vendo a versão em cache.
 - Fontes não embutidas no PDF e alguns PDFs asiáticos podem renderizar com fallback (não incluí `cmaps`/`standard_fonts` para manter leve).
 
 ## Licença
-O código deste projeto está sob a licença MIT (arquivo `LICENSE`).
+O código deste projeto está sob a licença GNU Affero General Public License v3.0 (AGPLv3, arquivo `LICENSE`): livre para usar, modificar e distribuir, desde que qualquer versão modificada — inclusive quando oferecida como serviço na web — também seja liberada com o código-fonte sob a mesma licença. O projeto permanece, assim, sempre livre e gratuito.
 O leitor de PDF em `vendor/pdfjs/` é o pdf.js, da Mozilla, sob licença Apache 2.0 (arquivo `vendor/pdfjs/LICENSE`); mantenha esse arquivo ao publicar.
