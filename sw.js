@@ -1,7 +1,10 @@
 // Service worker: guarda o app no cache para funcionar offline.
 // Ao alterar qualquer arquivo, aumente o número da versão abaixo.
-const CACHE = 'poster-v24';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const CACHE = 'poster-v26';
+// O leitor de PDF entra no pacote inicial: quem instala o app sem nunca ter
+// aberto um PDF precisa conseguir abrir o primeiro já offline.
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
+  './vendor/pdfjs/pdf.min.mjs', './vendor/pdfjs/pdf.worker.min.mjs'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -17,8 +20,7 @@ self.addEventListener('activate', e => {
 
 // Navegação (a página em si): rede primeiro, para o teste no servidor sempre
 // ver a versão nova; sem rede, cai para o cache (offline). O resto continua
-// cache primeiro, e o que ainda não está no cache (ex.: leitor de PDF) é
-// guardado no primeiro uso.
+// cache primeiro, e o que ainda não está no cache é guardado no primeiro uso.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   if (e.request.mode === 'navigate') {
