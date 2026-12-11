@@ -30,24 +30,13 @@ Roda 100% no navegador: os arquivos não saem do computador. Instalável (PWA), 
 - `og-image.png`, `robots.txt`, `sitemap.xml`: compartilhamento e indexação
 - `docs/screenshots/`: capturas de tela deste README
 
-## Testar no computador
+## Rodar localmente
 Precisa de http (o leitor de PDF e o service worker não funcionam em `file://`):
 
     python -m http.server 8000
 
 Abra http://localhost:8000. Imagens funcionam até com dois cliques no arquivo; PDF, não.
 Se o PDF não abrir no Windows, o Python pode estar servindo `.mjs` com o tipo errado; use outro servidor (ex.: `npx serve`).
-
-## Publicar (GitHub Pages)
-1. Repositório: `leviss64/poster-em-folhas` (privado durante o polimento; torne público antes de ativar o Pages — no plano gratuito o Pages só funciona em repositório público).
-2. Settings > Pages > "Deploy from a branch" > `main` / `(root)`.
-3. Em ~1 minuto: `https://leviss64.github.io/poster-em-folhas/`.
-Alternativas: Cloudflare Pages ou arrastar a pasta em app.netlify.com/drop.
-
-## Antes de divulgar (indexação)
-1. Endereço final já configurado: `https://leviss64.github.io/poster-em-folhas/` (em `index.html`, `robots.txt` e `sitemap.xml`).
-2. Cadastre o site no Google Search Console e envie o `sitemap.xml`.
-3. Opcional: domínio próprio (.com.br) e apontar o DNS para o host.
 
 ## Atualizar
 Depois de mudar qualquer arquivo, aumente a versão em `sw.js` (`poster-v26` para `poster-v27`);
