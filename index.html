@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pôster em folhas: divida imagem ou PDF em folhas A4 para imprimir</title>
-<script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="theme-color" content="#c2410c">
+<script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;var c=(JSON.parse(localStorage.getItem("poster-cfg")||"{}")||{}).cor;if(/^#[0-9a-f]{6}$/i.test(c||""))document.querySelector('meta[name="theme-color"]').content=c}catch(e){}</script>
 <meta name="description" content="Transforme uma imagem ou PDF em pôster: divida em folhas A4, A3 ou Carta, gere o PDF para imprimir e monte. Grátis, privado e funciona offline.">
 <link rel="canonical" href="https://leviss64.github.io/poster-em-folhas/">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
@@ -382,9 +382,11 @@ const IDS=['paper','ori','cols','rows','mar','ov','dpi','fit','guides','mapa','m
 function setVals(o){IDS.forEach(i=>{if(!(i in o))return;const e=$(i);if(e.type==='checkbox')e.checked=!!o[i];else e.value=o[i];});}
 function saveCfg(){const o={v:2};IDS.forEach(i=>{const e=$(i);o[i]=e.type==='checkbox'?e.checked:e.value;});try{localStorage.setItem('poster-cfg',JSON.stringify(o));}catch(e){}}
 function loadCfg(){try{const o=JSON.parse(localStorage.getItem('poster-cfg')||'{}');if(o.v!==2)delete o.ov;setVals(o);}catch(e){}} // v2: ignora a sobreposição salva por versões antigas
+const TC=document.querySelector('meta[name="theme-color"]');
 function applyCor(){
   const v=$('cor').value, n=parseInt(v.slice(1),16), L=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255), r=document.documentElement.style;
   r.setProperty('--ac',v); r.setProperty('--on',L>150?'#111':'#fff');
+  if(TC)TC.content=v; // barra de status do Android acompanha a cor de destaque
   $('hex').value=v.toUpperCase(); $('hexsw').style.background=v; $('hexerr').hidden=true;
   document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===v.toLowerCase()));
 }
