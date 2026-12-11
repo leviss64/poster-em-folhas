@@ -14,6 +14,16 @@ Roda 100% no navegador: os arquivos não saem do computador. Instalável (PWA), 
 ![Página de calibração, com réguas e linha de referência de 100 mm](docs/screenshots/calibracao.png)
 
 ## O que faz
+
+Transforma uma imagem ou um PDF em um pôster ou banner de tamanho gigante,
+usando só folhas comuns de impressora: a ferramenta divide a arte em folhas,
+gera um PDF pronto para imprimir e você recorta pelas guias e cola as bordas
+até montar o pôster inteiro. É a alternativa gratuita às ferramentas pagas
+desse tipo, com uma diferença importante: tudo acontece no seu navegador,
+sem enviar arquivo para servidor nenhum, e funciona até sem internet depois
+da primeira visita.
+
+## Recursos
 - Imagem ou PDF por seletor de arquivo, arrastar e soltar ou colar (Ctrl+V). Em PDF com várias páginas, dá para gerar uma página só ou **todas de uma vez**, em um único arquivo, com cada folha identificada pela página de origem.
 - Papel A4, A3, A5, Carta, Tabloid (11×17 pol) ou **personalizado**, em retrato ou paisagem.
 - Tamanho definido pelo número de folhas ou pelo tamanho final, em **centímetros ou polegadas** (o valor exato é guardado em milímetros; alternar a unidade não arredonda o tamanho).
@@ -37,10 +47,6 @@ Precisa de http (o leitor de PDF e o service worker não funcionam em `file://`)
 
 Abra http://localhost:8000. Imagens funcionam até com dois cliques no arquivo; PDF, não.
 Se o PDF não abrir no Windows, o Python pode estar servindo `.mjs` com o tipo errado; use outro servidor (ex.: `npx serve`).
-
-## Atualizar
-Depois de mudar qualquer arquivo, aumente a versão em `sw.js` (`poster-v26` para `poster-v27`);
-senão quem já visitou continua vendo a versão em cache.
 
 ## Limites conhecidos
 - PDF vira imagem (limite do navegador: ~80 megapixels por página); o aviso "limitada pelo navegador" indica quando isso acontece.
